@@ -3,7 +3,6 @@ import 'dart:async';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
 import 'package:get_it/get_it.dart';
-import 'package:listen_it/listen_it.dart';
 
 part 'elements.dart';
 part 'mixins.dart';

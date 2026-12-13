@@ -72,6 +72,25 @@ class _WatchEntry<TObservedObject, TValue> {
   }
 }
 
+/// Internal manual-notification [ValueListenable] used by [rebuildOnScopeChanges]
+/// so `watch_it` does not need a runtime dependency on `listen_it`.
+class _ScopeChangeNotifier extends ChangeNotifier
+    implements ValueListenable<bool?> {
+  bool? _value;
+
+  @override
+  bool? get value => _value;
+
+  set value(bool? newValue) {
+    _value = newValue;
+  }
+
+  void notify(bool? pushed) {
+    _value = pushed;
+    notifyListeners();
+  }
+}
+
 class _WatchItState {
   Element? _element;
 
@@ -97,7 +116,7 @@ class _WatchItState {
     _logHelperFunctions = logHelperFunctions;
   }
 
-  static CustomValueNotifier<bool?>? onScopeChanged;
+  static _ScopeChangeNotifier? onScopeChanged;
 
   void _markNeedsBuild(_WatchEntry? watch) {
     if (_element != null) {
@@ -114,11 +133,9 @@ class _WatchItState {
 
     /// prepare infrastructure to observe scope changes
     if (onScopeChanged == null) {
-      onScopeChanged ??=
-          CustomValueNotifier(null, mode: CustomNotifierMode.manual);
+      onScopeChanged ??= _ScopeChangeNotifier();
       GetIt.I.onScopeChanged = (pushed) {
-        onScopeChanged!.value = pushed;
-        onScopeChanged!.notifyListeners();
+        onScopeChanged!.notify(pushed);
       };
     }
   }

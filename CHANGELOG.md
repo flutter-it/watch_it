@@ -1,3 +1,8 @@
+## 2.6.0
+
+### Changed
+* Removed the runtime dependency on `listen_it` (replaced the internal scope-change notifier with a lightweight internal `ChangeNotifier`). This allows `watch_it` to work seamlessly with both `listen_it` `^6.0.0` (Flutter < 3.50) and pure-Dart `listen_it` `^7.0.0` (Flutter 3.50+) without version conflicts.
+
 ## 2.5.0
 
 ### New Features
